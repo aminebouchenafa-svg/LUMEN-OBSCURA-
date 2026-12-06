@@ -1,0 +1,16 @@
+{
+  "name": "Lumen Obscura · La bibliothèque",
+  "short_name": "Lumen Obscura",
+  "description": "La bibliothèque interactive de Lumen Obscura et Nūr ʿalā Nūr.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07060f",
+  "theme_color": "#07060f",
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icones/icone.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
