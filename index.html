@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lumen Obscura · La bibliothèque</title>
+  <meta name="description" content="La bibliothèque interactive de Lumen Obscura et Nūr ʿalā Nūr.">
+  <meta name="theme-color" content="#07060f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&family=Tilt+Neon&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="decor-neon">
+  <canvas id="ambiance" aria-hidden="true"></canvas>
+  <div id="eclair" aria-hidden="true"></div>
+
+  <header class="barre">
+    <button class="marque" id="marque" type="button" aria-label="Revenir à l’entrée du monde">
+      <span class="marque-a" id="marque-a">LUMEN</span><span class="marque-b" id="marque-b">OBSCURA</span>
+    </button>
+    <nav class="barre-actions">
+      <button type="button" class="bouton-rond" id="btn-recherche" aria-label="Rechercher un volume" title="Rechercher">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
+      </button>
+      <button type="button" class="bouton-rond" id="btn-son" aria-label="Activer l’ambiance sonore" aria-pressed="false" title="Ambiance sonore">
+        <svg viewBox="0 0 24 24" class="son-off"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>
+        <svg viewBox="0 0 24 24" class="son-on"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="scene" aria-live="polite"></main>
+
+  <!-- Présentoir ouvert : les livres d'un thème -->
+  <section class="panneau" id="panneau-theme" role="dialog" aria-modal="true" aria-labelledby="theme-titre" hidden>
+    <div class="panneau-fond" data-fermer></div>
+    <div class="panneau-boite tiroir">
+      <button class="fermer" type="button" data-fermer aria-label="Fermer">×</button>
+      <header class="tiroir-tete">
+        <span class="tiroir-icone" id="theme-icone"></span>
+        <div>
+          <p class="sur-titre" id="theme-monde"></p>
+          <h2 id="theme-titre"></h2>
+          <p class="tiroir-desc" id="theme-desc"></p>
+        </div>
+      </header>
+      <div class="etagere" id="theme-livres"></div>
+    </div>
+  </section>
+
+  <!-- Fiche d'un livre -->
+  <section class="panneau" id="panneau-fiche" role="dialog" aria-modal="true" aria-labelledby="fiche-titre" hidden>
+    <div class="panneau-fond" data-fermer></div>
+    <div class="panneau-boite fiche">
+      <button class="fermer" type="button" data-fermer aria-label="Fermer">×</button>
+      <div class="fiche-couverture"><img id="fiche-img" alt=""></div>
+      <div class="fiche-texte">
+        <p class="sur-titre" id="fiche-meta"></p>
+        <h2 id="fiche-titre"></h2>
+        <p class="fiche-edition" id="fiche-edition" hidden></p>
+        <p class="fiche-accroche" id="fiche-accroche"></p>
+        <p class="fiche-resume" id="fiche-resume"></p>
+        <p class="fiche-auteur" id="fiche-auteur"></p>
+        <div class="fiche-actions">
+          <button class="bouton-principal" type="button" id="fiche-lire">Ouvrir le livre</button>
+          <a class="bouton-secondaire" id="fiche-telecharger" download>Télécharger le PDF</a>
+        </div>
+        <div class="fiche-nav">
+          <button type="button" id="fiche-prec">‹ Précédent</button>
+          <button type="button" id="fiche-suiv">Suivant ›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Liseuse -->
+  <section class="liseuse" id="liseuse" role="dialog" aria-modal="true" aria-labelledby="liseuse-titre" hidden>
+    <header class="liseuse-barre">
+      <button type="button" class="liseuse-btn" data-fermer aria-label="Fermer le livre">‹ Retour</button>
+      <h2 id="liseuse-titre"></h2>
+      <div class="liseuse-outils">
+        <span id="liseuse-page">…</span>
+        <button type="button" class="liseuse-btn" id="zoom-moins" aria-label="Réduire">−</button>
+        <button type="button" class="liseuse-btn" id="zoom-plus" aria-label="Agrandir">+</button>
+        <a class="liseuse-btn" id="liseuse-telecharger" download aria-label="Télécharger">⤓</a>
+      </div>
+    </header>
+    <div class="liseuse-pages" id="liseuse-pages"></div>
+  </section>
+
+  <!-- Recherche -->
+  <section class="panneau" id="panneau-recherche" role="dialog" aria-modal="true" aria-label="Rechercher" hidden>
+    <div class="panneau-fond" data-fermer></div>
+    <div class="panneau-boite recherche">
+      <button class="fermer" type="button" data-fermer aria-label="Fermer">×</button>
+      <input type="search" id="recherche-champ" placeholder="Un titre, un sujet, un numéro de volume…" autocomplete="off">
+      <ul class="recherche-resultats" id="recherche-resultats"></ul>
+    </div>
+  </section>
+
+  <div id="voile" aria-hidden="true"><span id="voile-texte"></span></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
