@@ -47,7 +47,9 @@ button:disabled { cursor: default; opacity: .35; }
 }
 .decor-palais .barre { background: linear-gradient(rgba(10, 4, 20, .92) 55%, transparent); }
 .barre > * { pointer-events: auto; }
-.marque { font-family: var(--capitales); letter-spacing: .32em; font-size: 14px; display: flex; gap: .55em; padding: 6px 4px; }
+.marque { font-family: var(--capitales); letter-spacing: .32em; font-size: 14px; display: flex; align-items: center; gap: .55em; padding: 4px; }
+.marque-logo { width: 30px; height: 30px; border-radius: 8px; margin-right: .3em; box-shadow: 0 0 14px rgba(255, 95, 180, .35); transition: transform .4s, box-shadow .4s; }
+.marque:hover .marque-logo { transform: rotate(-8deg) scale(1.08); box-shadow: 0 0 22px rgba(255, 198, 92, .6); }
 .marque-a { color: #fff; }
 .marque-b { color: var(--or); }
 .decor-palais .marque-b { color: var(--rose); }

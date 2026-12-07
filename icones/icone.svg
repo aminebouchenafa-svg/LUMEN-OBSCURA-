@@ -1,68 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Lumen Obscura : une éclipse, la lumière née de l'obscurité -->
   <defs>
-    <radialGradient id="fond" cx="50%" cy="38%" r="75%">
-      <stop offset="0" stop-color="#2a1545"/>
-      <stop offset=".55" stop-color="#120a24"/>
-      <stop offset="1" stop-color="#05040c"/>
+    <radialGradient id="fond" cx="50%" cy="45%" r="75%">
+      <stop offset="0" stop-color="#241240"/>
+      <stop offset=".6" stop-color="#0e0820"/>
+      <stop offset="1" stop-color="#040309"/>
     </radialGradient>
-    <radialGradient id="lumiere" cx="50%" cy="72%" r="50%">
-      <stop offset="0" stop-color="#fff1c9" stop-opacity=".95"/>
-      <stop offset=".35" stop-color="#ffc65c" stop-opacity=".55"/>
-      <stop offset="1" stop-color="#ff5fb4" stop-opacity="0"/>
+    <radialGradient id="couronne" cx="50%" cy="50%" r="50%">
+      <stop offset=".56" stop-color="#fff6dc"/>
+      <stop offset=".62" stop-color="#ffd27a"/>
+      <stop offset=".72" stop-color="#ff9d3c" stop-opacity=".8"/>
+      <stop offset=".86" stop-color="#ff4fa3" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#ff4fa3" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="rayon" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#ffe3a0" stop-opacity=".85"/>
-      <stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="or" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffe7ad"/>
-      <stop offset="1" stop-color="#e8a23c"/>
-    </linearGradient>
+    <radialGradient id="lune" cx="42%" cy="40%" r="60%">
+      <stop offset="0" stop-color="#1a1326"/>
+      <stop offset="1" stop-color="#050309"/>
+    </radialGradient>
+    <radialGradient id="eclat" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".25" stop-color="#fff1c9" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="flou" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
     <filter id="neon" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="7" result="flou"/>
-      <feMerge><feMergeNode in="flou"/><feMergeNode in="flou"/><feMergeNode in="SourceGraphic"/></feMerge>
+      <feGaussianBlur stdDeviation="5" result="f"/>
+      <feMerge><feMergeNode in="f"/><feMergeNode in="f"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-    <filter id="doux"><feGaussianBlur stdDeviation="14"/></filter>
-    <clipPath id="arche">
-      <path d="M150 430 V236 A118 118 0 1 1 362 236 V430 Z"/>
-    </clipPath>
   </defs>
 
-  <!-- Fond de nuit -->
   <rect width="512" height="512" rx="112" fill="url(#fond)"/>
 
-  <!-- Pluie -->
-  <g stroke="#9fc4ff" stroke-linecap="round" opacity=".35" stroke-width="3">
-    <path d="M70 60 l-10 40M120 30 l-8 32M420 50 l-10 40M462 120 l-8 32M60 200 l-8 32M455 250 l-10 40M40 330 l-8 32M470 380 l-8 32M95 410 l-8 32M430 440 l-8 32"/>
+  <!-- Pluie fine -->
+  <g stroke="#a9c8ff" stroke-width="3" stroke-linecap="round" opacity=".28">
+    <path d="M78 52l-9 34M140 96l-7 26M402 40l-9 34M456 132l-7 26M48 236l-7 26M470 300l-9 34M66 390l-7 26M430 420l-7 26M150 450l-7 26M372 470l-7 26"/>
   </g>
 
-  <!-- Intérieur de l'arche : la lumière -->
-  <g clip-path="url(#arche)">
-    <rect x="140" y="90" width="232" height="350" fill="#1a0b26"/>
-    <ellipse cx="256" cy="380" rx="170" ry="190" fill="url(#lumiere)"/>
-    <g fill="url(#rayon)" opacity=".7">
-      <path d="M256 360 L206 110 L228 110 Z"/>
-      <path d="M256 360 L284 110 L306 110 Z"/>
-      <path d="M256 360 L150 160 L166 146 Z"/>
-      <path d="M256 360 L346 146 L362 160 Z"/>
-      <path d="M256 360 L249 100 L263 100 Z"/>
-    </g>
-  </g>
+  <!-- Voile de lumière -->
+  <circle cx="256" cy="256" r="230" fill="#ff7ac0" opacity=".08" filter="url(#flou)"/>
 
-  <!-- Arche en néon doré -->
-  <path d="M150 430 V236 A118 118 0 1 1 362 236 V430" fill="none" stroke="url(#or)" stroke-width="12" stroke-linecap="round" filter="url(#neon)"/>
-  <!-- Liseré rose -->
-  <path d="M174 430 V240 A96 96 0 1 1 338 240 V430" fill="none" stroke="#ff5fb4" stroke-width="4" opacity=".75" filter="url(#neon)"/>
+  <!-- Couronne -->
+  <circle cx="256" cy="256" r="190" fill="url(#couronne)"/>
 
-  <!-- Le livre ouvert -->
-  <ellipse cx="256" cy="398" rx="120" ry="18" fill="#000" opacity=".5" filter="url(#doux)"/>
-  <g filter="url(#neon)">
-    <path d="M256 392 C222 372 182 368 150 376 V320 C184 310 224 316 256 338 Z" fill="#fff6dd" stroke="url(#or)" stroke-width="6" stroke-linejoin="round"/>
-    <path d="M256 392 C290 372 330 368 362 376 V320 C328 310 288 316 256 338 Z" fill="#fff6dd" stroke="url(#or)" stroke-width="6" stroke-linejoin="round"/>
-  </g>
-  <g stroke="#d9a45a" stroke-width="3" stroke-linecap="round" opacity=".6">
-    <path d="M176 336 c22 -4 44 -1 64 9M176 352 c22 -4 44 -1 64 9"/>
-    <path d="M336 336 c-22 -4 -44 -1 -64 9M336 352 c-22 -4 -44 -1 -64 9"/>
-  </g>
+  <!-- Anneau néon rose -->
+  <circle cx="256" cy="256" r="150" fill="none" stroke="#ff5fb4" stroke-width="4" opacity=".85" filter="url(#neon)"/>
 
+  <!-- Lune noire -->
+  <circle cx="256" cy="256" r="112" fill="url(#lune)"/>
+  <circle cx="256" cy="256" r="112" fill="none" stroke="#fff3d1" stroke-width="3" opacity=".9"/>
+
+  <!-- Bague de diamant -->
+  <circle cx="334" cy="176" r="42" fill="url(#eclat)"/>
+  <path d="M334 140v72M298 176h72" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
 </svg>
