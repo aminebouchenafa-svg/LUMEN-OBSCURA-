@@ -172,7 +172,22 @@ window.BIBLIOTHEQUE = {
           resume: "Pendant 9 mois, un bébé ne respire jamais l’air. Puis, en quelques secondes, il doit tout changer : poumons, cri, cœur, et la minute d’or." },
         { vol: 47, titre: "La seconde d’adrénaline", cycle: "corps", fichier: "LUMEN_OBSCURA_Vol47_La_seconde_d_adrenaline",
           accroche: "Ce qui se passe dans ton corps à la seconde où tu as peur.",
-          resume: "L’amygdale sonne l’alarme, le cœur s’emballe, le foie libère son sucre, puis les mains tremblent. Ton corps ne t’échappe pas : il se prépare à réagir." }
+          resume: "L’amygdale sonne l’alarme, le cœur s’emballe, le foie libère son sucre, puis les mains tremblent. Ton corps ne t’échappe pas : il se prépare à réagir." },
+        { vol: 45, id: "45-ete-qui-brule", titre: "L’été qui brûle avant de naître", cycle: "terre", edition: "Édition HUD", fichier: "LUMEN_OBSCURA_XLV_Edition_HUD",
+          accroche: "Un incendie ne commence pas toujours avec une étincelle. Parfois, il commence des milliers de kilomètres plus loin, au-dessus d’un océan.",
+          resume: "Les méga-feux de l’été prochain n’ont pas encore commencé, mais ce qui va les nourrir est déjà en route : El Niño, l’air chaud qui assèche les forêts, et le feu qui crée son propre vent." },
+        { vol: 46, id: "46-hiver-nez", titre: "L’hiver entre par le nez", cycle: "corps", fichier: "LUMEN_OBSCURA_XLVI_L_Hiver_entre_par_le_nez",
+          accroche: "Le froid ne crée aucun virus. Ce qu’il change, c’est ta porte d’entrée.",
+          resume: "On t’a dit toute ta vie : couvre-toi, tu vas tomber malade. Puis on t’a dit que c’était faux. Les deux réponses sont fausses : le virus est déjà dans l’air, et tout se joue à l’avant de ton nez." },
+        { vol: 47, id: "47-dromadaire", titre: "Le dromadaire et l’eau invisible", cycle: "vivant", fichier: "LUMEN_OBSCURA_XLVII_Le_dromadaire_et_l_eau_invisible",
+          accroche: "100 litres d’eau en dix minutes. Un humain qui boirait comme ça en mourrait.",
+          resume: "Le dromadaire peut marcher jusqu’à deux semaines dans le Sahara sans boire. D’une piste du désert à la membrane d’un globule rouge, ce volume suit l’eau là où l’œil ne la voit plus." },
+        { vol: 48, titre: "L’air qui a soif", cycle: "terre", fichier: "LUMEN_OBSCURA_Vol48_L_air_qui_a_soif",
+          accroche: "Comment naît un méga-feu.",
+          resume: "L’El Niño record de 2026, le bois qui se transforme en gaz, l’air chaud qui boit l’eau des forêts, le feu qui crée son propre vent et ses orages, et l’été algérien aux 4 millions d’arbres fruitiers." },
+        { vol: 49, titre: "Ce que cache un cerne", cycle: "corps", fichier: "LUMEN_OBSCURA_Vol49_Ce_que_cache_un_cerne",
+          accroche: "Du sang vu à travers la peau la plus fine du corps, un pigment fabriqué en excès, ou une ombre dans un creux.",
+          resume: "Aucune substance sombre ne s’accumule sous ton œil. Ce que tu vois, le plus souvent, c’est ton propre sang, à travers une peau quatre fois plus fine qu’ailleurs sur le visage." }
       ]
     },
     {

@@ -13,6 +13,8 @@
 
   const mondes = D.mondes;
   mondes.forEach((m) => m.livres.sort((a, b) => a.vol - b.vol));
+  // Identifiant unique d'un livre dans l'adresse : "id" s'il existe, sinon son numéro de volume.
+  const cle = (l) => String(l.id || l.vol);
 
   // ── Outils ─────────────────────────────────────────────────
   function romain(n) {
@@ -30,7 +32,7 @@
 
   function lireAdresse() {
     const p = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
-    return { monde: p[0], cycle: p[1], vol: p[2] ? Number(p[2]) : null, lire: p[3] === "lire" };
+    return { monde: p[0], cycle: p[1], vol: p[2] || null, lire: p[3] === "lire" };
   }
   function aller(parties) {
     const h = "#/" + parties.filter((x) => x != null && x !== "").map(encodeURIComponent).join("/");
@@ -52,7 +54,7 @@
     const c = m.cycles.find((x) => x.id === h.cycle) || null;
     if (c) ouvrirTheme(m, c); else fermerPanneau("#panneau-theme");
 
-    const l = c ? m.livres.find((x) => x.vol === h.vol && x.cycle === c.id) : null;
+    const l = c ? m.livres.find((x) => cle(x) === h.vol && x.cycle === c.id) : null;
     if (l) ouvrirFiche(m, c, l); else fermerPanneau("#panneau-fiche");
 
     if (l && h.lire) ouvrirLiseuse(m, l); else fermerLiseuse();
@@ -133,7 +135,7 @@
       $("#theme-desc").textContent = c.description || "";
       const livres = m.livres.filter((l) => l.cycle === c.id);
       $("#theme-livres").innerHTML = livres.map((l, i) =>
-        '<button type="button" class="livre" data-vol="' + l.vol + '" style="--i:' + i + '">' +
+        '<button type="button" class="livre" data-vol="' + S.echap(cle(l)) + '" style="--i:' + i + '">' +
           '<span class="livre-couv"><img src="' + couverture(l) + '" alt="" loading="lazy"></span>' +
           '<span class="livre-vol">Vol. ' + romain(l.vol) + (l.edition ? ' · <em>' + S.echap(l.edition) + "</em>" : "") + "</span>" +
           '<span class="livre-titre">' + S.echap(l.titre) + "</span>" +
@@ -159,14 +161,14 @@
     $("#fiche-resume").textContent = l.resume || "";
     $("#fiche-auteur").textContent = m.auteur || "";
     $("#fiche-telecharger").href = cheminPdf(m, l);
-    $("#fiche-lire").onclick = () => aller([m.id, c.id, l.vol, "lire"]);
+    $("#fiche-lire").onclick = () => aller([m.id, c.id, cle(l), "lire"]);
     const freres = m.livres.filter((x) => x.cycle === c.id);
     const i = freres.indexOf(l);
     const prec = freres[i - 1], suiv = freres[i + 1];
     $("#fiche-prec").disabled = !prec;
     $("#fiche-suiv").disabled = !suiv;
-    $("#fiche-prec").onclick = () => prec && aller([m.id, c.id, prec.vol]);
-    $("#fiche-suiv").onclick = () => suiv && aller([m.id, c.id, suiv.vol]);
+    $("#fiche-prec").onclick = () => prec && aller([m.id, c.id, cle(prec)]);
+    $("#fiche-suiv").onclick = () => suiv && aller([m.id, c.id, cle(suiv)]);
     montrer("#panneau-fiche");
   }
 
@@ -371,7 +373,7 @@
     const x = index[Number(b.dataset.i)];
     $("#panneau-recherche").hidden = true;
     $("#panneau-recherche").classList.remove("ouvert");
-    aller([x.m.id, x.l.cycle, x.l.vol]);
+    aller([x.m.id, x.l.cycle, cle(x.l)]);
   });
   $("#btn-recherche").addEventListener("click", () => {
     chercher($("#recherche-champ").value);
